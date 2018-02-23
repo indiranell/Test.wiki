@@ -129,8 +129,6 @@ from table_object import Table_Object</pre>
 
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
 
- We have implemented this by defining all the objects and actions in separate pages. The DOM elements in the selenium-tutorial-main page/selenium-tutorial-redirect page and the actions performed on the objects are included in the tutorial_main_page.py/tutorial_redirect_page.py respectively. If there are any changes made to elements in the selenium-tutorial-main page, by simply updating the script in that particular page object file the developer should be able to run the automation tests. For example, In our Selenium tutorial main web page consists of a header, footer, form and table objects in which header and footer objects are common across all the pages. The form and table objects are specific to the webpage. We have created page objects for the following -
-
 **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
 
 **utils** - 
