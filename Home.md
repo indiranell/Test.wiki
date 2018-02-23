@@ -1,12 +1,12 @@
 
-# Pythonic Selenium and Appium automation framework
+# Python Selenium and Appium automation framework
 
-* Introduction
-* Installation
-* Repository details
-* Example
-* Usage
-* Utilities
+* **Introduction**
+* **Installation**
+* **Repository details**
+* **Example**
+* **Usage**
+* **Utilities**
 
 
 **Introduction**
@@ -28,11 +28,11 @@ c) If you do not have it already, get pip (NOTE: Most recent Python distribution
 
 d) pip install -r requirements.txt to install dependencies
 
-e) Get setup with your browser driver. If you don't know how to, please try:
+e) Get set up with your browser driver. If you don't know how to, please try:
 
-For Chrome: https://sites.google.com/a/chromium.org/chromedriver/getting-started
+* For Chrome: https://sites.google.com/a/chromium.org/chromedriver/getting-started
 
-For Firefox: https://developer.mozilla.org/en-US/docs/Mozilla/QA/Marionette/WebDriver	#Note: Check firefox version & selenium version compatibility before downloading geckodriver.
+* For Firefox: https://developer.mozilla.org/en-US/docs/Mozilla/QA/Marionette/WebDriver	#Note: Check firefox version & selenium version compatibility before downloading geckodriver.
 
 f) [ADVANCED and OPTIONAL] Update 'conf/remote_credentials.py' if you want to run on BrowserStack/Sauce Labs
 
@@ -42,16 +42,12 @@ h) [ADVANCED and OPTIONAL] Refer 'utils/post_test_reports_to_slack.py'and add sl
 
 If your setup goes well, you should be to run a simple test with this command:
 
-Chrome: python tests/test_example_form.py -B Chrome
+* Chrome: python tests/test_example_form.py -B Chrome
 
-Firefox: python tests/test_example_form.py -B Firefox
-
-
-**Repository details**
+* Firefox: python tests/test_example_form.py -B Firefox
 
 ***
-
-a) Directory structure of our current Templates
+**Repository details - Directory structure of our current Templates**
 
 ./
 
@@ -70,7 +66,7 @@ a) Directory structure of our current Templates
 * utils: All utility modules (email_util,TestRail, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
  
 
-conf -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data values.  For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
+**conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data values.  For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
 <pre lang='python'>
 example.py
 
@@ -86,11 +82,9 @@ The same details can be fetched from the conf file using below code in the test 
         phone = conf.phone_no
         gender = conf.gender</pre>
 
-log - During the running of test case the user wants some information to be logged in the console. Information could be any detail depends upon the purpose. We need the information which helps the user to understand the test steps or any failure during the test case execution. In our framework, we have written a class Base_Logging() which wraps around Python's logging module.
+**log** - During the running of test case the user wants some information to be logged in the console. Information could be any detail depends upon the purpose. We need the information which helps the user to understand the test steps or any failure during the test case execution. In our framework, we have written a class Base_Logging() which wraps around Python's logging module.
 
-page_objects - GUI automation for mobile and web applications is implemented in one of the popular model known as Page object pattern. It allows developers to write robust automation scripts that are maintainable. The Page object pattern makes it easy and quick to modify tests to suit corresponding changes in the application’s UI.
-
-Page objects are the objects that represent a webpage. It encapsulates the locators and actions which can be performed on any page. The test will interact with the methods defined in these pages. If the webpage changes, fix needs to be done in one place only. You need to create a Page object for each page of your application or different pages for the different functions you want to implement.
+**page_objects** - Our framework is implemented in one of the popular model known as Page object pattern. It allows writing robust automation scripts that are maintainable. Page objects are the objects that represent a webpage. It encapsulates the locators and actions which can be performed on any page. The Page object pattern makes it easy and quick to modify tests to suit corresponding changes in the application's UI. The test will interact with the methods defined in these pages. If the webpage changes, fix needs to be done in one place only. You need to create a Page object for each page of your application or different pages for the different functions you want to implement.
 
 In the Repository, we have two web pages namely -
 <ul>
@@ -98,9 +92,24 @@ In the Repository, we have two web pages namely -
  	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
 </ul>
 
-We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. We have implemented this by defining all the objects and actions in separate pages. The DOM elements in the selenium-tutorial-main page/selenium-tutorial-redirect page and the actions performed on the objects are included in the tutorial_main_page.py/tutorial_redirect_page.py respectively. Developers constantly make changes to the HTML elements in the page. A GUI framework should be robust to handle that changes. If the developer makes any changes to the elements in the selenium-tutorial-main page, by simply updating the script in that particular page object file the developer should be able to run the automation tests.
+We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. We have implemented this by defining all the objects and actions in separate pages. The DOM elements in the selenium-tutorial-main page/selenium-tutorial-redirect page and the actions performed on the objects are included in the tutorial_main_page.py/tutorial_redirect_page.py respectively. If there are any changes made to elements in the selenium-tutorial-main page, by simply updating the script in that particular page object file the developer should be able to run the automation tests. For example, In our Selenium tutorial main web page consists of a header, footer, form and table objects in which header and footer objects are common across all the pages. The form and table objects are specific to the webpage. We have created page objects for the following -
 
-tests - The regular test scenarios that you would script to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. Using the page object model, it becomes easy to add new test methods without bothering about the details of the page elements. Any change to the page elements do not affect the test script just changing the locators.py is enough. For example, in our case, if there are any changes in the landing page, it would suffice if we make changes to the page object and locator file.
+header_object.py models the header objects like logo and tag-line and the hamburger menu as page objects. Since the hamburger menu is complex, we modeled it as a separate object in hamburger_menu_object.py. The hamburger menu has a bunch of options that can be clicked and Hovered over. These class models the hamburger menu object as a Page Object
+
+footer_object models the footer objects like menu and copyrights as page objects.
+
+form_object.py models the form on the Selenium tutorial page as page objects. The form consists of some input fields, a dropdown, a checkbox and a button
+
+table_object.py consists of a class that models the table on the Selenium tutorial page as page objects.
+
+The tutorial_main_page.py class models as the main Selenium tutorial page. This page consists of a header, footer, form and table objects.
+<pre lang='python'>
+from header_object import Header_Object
+from footer_object import Footer_Object
+from form_object import Form_Object
+from table_object import Table_Object</pre>
+
+**tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. Using the page object model, it becomes easy to add new test methods without bothering about the details of the page elements. Any change to the page elements do not affect the test script just changing the locators.py is enough. For example, in our case, if there are any changes in the landing page, it would suffice if we make changes to the page object and locator file. 
 
 utils - 
 
