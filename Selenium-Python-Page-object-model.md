@@ -96,7 +96,7 @@ gender = "gender"</pre>
 The same details can be fetched from the example_conf.py file using the below code in the test script.
 
 <pre lang='python'>
-import conf.example_form as conf
+import conf.example_conf as conf
 
 name = conf.name
 email = conf.email
