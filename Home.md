@@ -8,17 +8,15 @@
 * **Usage**
 * **Utilities**
 
-
+***
 **Introduction**
 
+A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
+
+This document provides step by step guide on components of our framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
+
 ***
-
-Welcome to the qxf2-page-object-model wiki! A Pythonic GUI and API test automation framework to write Selenium and Appium tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, email, TestRail,pytest, browserstack, sauce labs etc., and helps you get started with QA automation quickly. This repository is developed and maintained by Qxf2 Services (https://qxf2.com)
-
 **Installation**
-
-***
-
 
 a) Install Python 2.x
 
@@ -40,51 +38,58 @@ g) [ADVANCED and OPTIONAL] In case you have TestRail Integration update the 'con
 
 h) [ADVANCED and OPTIONAL] Refer 'utils/post_test_reports_to_slack.py'and add slack incoming webhook url if you want to post the test reports on Slack channel.
 
-If your setup goes well, you should be to run a simple test with this command:
+If your setup goes well, you should be able to run a simple test with this command:
 
 * Chrome: python tests/test_example_form.py -B Chrome
 
 * Firefox: python tests/test_example_form.py -B Firefox
 
 ***
+
 **Repository details - Directory structure of our current Templates**
 
 ./
 
-* conf: For all configurations and credential files
+a) conf: For all configurations and credential files
 
-* log: Log files for all tests
+b) log: Log files for all tests
 
-* page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
+c) page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
 
-* endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
+d) endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
 
-* screenshots: For screen shots
+e) app: Contains mobile APK file
 
-* tests: Put your tests in here
+f) screenshots: For screenshots
 
-* utils: All utility modules (email_util,TestRail, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
- 
+g) tests: Put your tests here
 
-**conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data values.  For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
+h) utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
+
+***
+
+a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
+
 <pre lang='python'>
-example.py
+example_conf.py
 
 name = "name"
 email = "email"
 phone_no = phone_no
 gender = "gender"</pre>
 
-The same details can be fetched from the conf file using below code in the test script.
+The same details can be fetched from the example_conf.py file using the below code in the test script.
+
 <pre lang='python'>
-        `name = conf.name
+import conf.example_form as conf
+        name = conf.name
         email = conf.email
         phone = conf.phone_no
         gender = conf.gender</pre>
 
-**log** - During the running of test case the user wants some information to be logged in the console. Information could be any detail depends upon the purpose. We need the information which helps the user to understand the test steps or any failure during the test case execution. In our framework, we have written a class Base_Logging() which wraps around Python's logging module.
+b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our need. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
-**page_objects** - Our framework is implemented in one of the popular model known as Page object pattern. It allows writing robust automation scripts that are maintainable. Page objects are the objects that represent a webpage. It encapsulates the locators and actions which can be performed on any page. The Page object pattern makes it easy and quick to modify tests to suit corresponding changes in the application's UI. The test will interact with the methods defined in these pages. If the webpage changes, fix needs to be done in one place only. You need to create a Page object for each page of your application or different pages for the different functions you want to implement.
+c) **page_objects** - Our framework is implemented in one of the popular model known as Page object pattern. It allows writing robust automation scripts that are maintainable. Page objects are the objects that represent a webpage. It encapsulates the locators and actions which can be performed on any page. The Page object pattern makes it easy and quick to modify tests to suit corresponding changes in the application's UI. The test will interact with the methods defined in these pages. If the webpage changes, fix needs to be done in one place only. You need to create a Page object for each page of your application or different pages for the different functions you want to implement.
 
 In the Repository, we have two web pages namely -
 <ul>
