@@ -1,6 +1,4 @@
 
-# Python Selenium and Appium automation framework
-
 * **Introduction**
 * **Installation**
 * **Repository details**
