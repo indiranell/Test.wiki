@@ -8,9 +8,9 @@
     2. [**Usage Example**](#usage-example)
        * [**How to define the page objects**](#how-to-define-the-page-objects)
        * [**How to write your first test**](#how-to-write-your-first-test)
-       * [**How to write xpaths**]
-* **Execution**    
-    1. How to run tests using pytest
+       * [**How to write xpaths**](#how-to-write-xpaths)
+* [**Execution**](#execution)    
+    1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
 * **Integration with CI**
     1. Jenkins
     2. Circle CI      
@@ -26,7 +26,7 @@
 
 
 ***
- # Introduction
+#  **Introduction**
 
 ## About this document
 This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
@@ -214,3 +214,6 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
 
 For understanding xpath structure and writing xpath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
 
+# **Execution**
+
+## **How to run tests using pytest**
