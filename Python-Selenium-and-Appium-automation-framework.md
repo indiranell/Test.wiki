@@ -239,4 +239,11 @@ d)python tests/test_api_example.py (make sure to run sample cars-api available a
 
 # **Integration with CI**
 
-To setup Continuous Integration using Jenkins and Bitbucket. As soon as a commit happens on Bitbucket, it should trigger a Jenkins Job. To do this, we are going to create webhook on Bitbucket and supply it to a Jenkins job. This webhook will notify Jenkins about all new commits, information about the branch, commits that are made, etc.
+To setup Continuous Integration using Jenkins and CircleCI, refer to our blog posts
+For Jenkins  
+* [Get started with Jenkins](https://qxf2.com/blog/get-started-with-jenkins/)
+* [Python unit test integration with Jenkins](https://qxf2.com/blog/jenkins-python/)
+* [Bitbucket integration with Jenkins](https://qxf2.com/blog/blog-post-on-how-to-connect-bitbucket-with-jenkins/)
+For CircleCI
+* [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
+* [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
