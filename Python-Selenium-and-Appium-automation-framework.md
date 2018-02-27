@@ -1,14 +1,18 @@
+[[Target page#Target section|display text]]
 
-* **Introduction**
+ # [[Introduction|https://github.com/indiranell/Test/wiki/Python-Selenium-and-Appium-automation-framework/Introduction]]
     1. About this guide
     2. Overview
 * **Installation**
 * **Repository details**
-* **Example**
+* **Quick Start Guide**
+    1. sample application
+    2. Usage Example
+       How to define the page objects
+       How to write your first test
 * **Usage**
-    1. How to write your first test
-    2. How to write xpaths
-    3. How to run tests using pytest
+    1. How to write xpaths
+    2. How to run tests using pytest
 * **Integration with CI**
     1. Jenkins
     2. Circle CI      
@@ -24,17 +28,17 @@
 
 
 ***
-**Introduction**
+# Introduction
 
 ## About this document
-This document provides step by step guide on components of our framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
+This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ## Overview
 A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page object model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
 
 
 ***
-**Installation**
+# **Installation**
 
 a) Install Python 2.x
 
@@ -64,22 +68,26 @@ If your setup goes well, you should be able to run a simple test with this comma
 
 ***
 
-**Repository details - Directory structure of our current Templates**
+# **Repository details - Directory structure of our current Templates**
 <pre lang='python'>
 Project Root
+   
    |_ conf: For all configurations and credential files
+
    |_ log: Log files for all tests
+
    |_ page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
 
-d) endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
+   |_ endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
 
-e) app: Contains mobile APK file
+   |_ app: Contains mobile APK file
 
-f) screenshots: For screenshots
+   |_ screenshots: For screenshots
 
-g) tests: Put your tests here
+   |_ tests: Put your tests here
 
-h) utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
+   |_ utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
+</pre>
 
 ***
 
@@ -134,7 +142,7 @@ from table_object import Table_Object</pre>
 **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
 
 ***
-**Sample webpage**
+# **Sample webpage**
 The sample webpage for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. Selenium lets you control the browser through a script. The webpage allows a user to do below things:
 
 * Navigate to a specific URL
@@ -147,8 +155,10 @@ The sample webpage for this guide is a simple webpage having most common HTML el
 * Get text in a cell of a table
 
  You can find the corresponding code on our GitHub repository.
+
 ***
-**Quick Start Example**
+
+# **Quick Start Example**
 
 <pre lang ='python'>
 """
