@@ -8,9 +8,9 @@
     2. [**Usage Example**](#usage-example)
        * [**How to define the page objects**](#how-to-define-the-page-objects)
        * [**How to write your first test**](#how-to-write-your-first-test)
-* **Usage**
-    1. How to write xpaths
-    2. How to run tests using pytest
+       * [**How to write xpaths**]
+* **Execution**    
+    1. How to run tests using pytest
 * **Integration with CI**
     1. Jenkins
     2. Circle CI      
@@ -111,7 +111,8 @@ gender = conf.gender</pre>
 
 b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our need. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
-c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. 
+c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. For more details about Page Object model refer to 
+our blogs on [Page Object Model](https://qxf2.com/blog/page-object-model-selenium-python/) and [Page Object Tutorial](https://qxf2.com/blog/page-object-tutorial/)
 
 d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
 
@@ -120,7 +121,13 @@ d) **tests** - This folder consists of sample test scripts to validate the workf
 # **Quick Start Guide**
 
 ##  **Sample Application**
-The sample application for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. The web page allows a user to do things:
+The sample application for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. The two web pages are:
+<ul>
+ 	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
+ 	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
+</ul>
+
+The web page allows a user to do things:
 
 * Navigate to a specific URL
 * Fill text fields 
@@ -132,49 +139,39 @@ The sample application for this guide is a simple webpage having most common HTM
 * Get text in a cell of a table
 
 ## **Usage Example**
+We are going to explain about page objects with a very simple test case. You can find the corresponding code on our GitHub repository.
+* Goto https://qxf2.com/selenium-tutorial-main
+* Fill the example form
+* Click on Click me! button
+
+Our sample tests(test_example_form.py) would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
 
 ### **How to define the page objects**
 
-You can find the corresponding code on our GitHub repository. For Example, The two web pages are:
-<ul>
- 	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
- 	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
-</ul>
-
 The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage.
+
 We have created Page objects for the following:
 
 * header_object.py models the header objects like the logo, the tag-line and the hamburger menu as Page objects. 
 
 * footer_object.py models the footer objects like menu and copyrights as Page objects.
 
-* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button.
-
-* table_object.py models the table on the selenium-tutorial-main page as Page objects. The table consists of columns like name, email, phone, and gender.
+* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., which sets the corresponding values in the form fetch from the locators using xpath. 
 
 * The tutorial_main_page.py class models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page objects.
 <pre lang='python'>
 from header_object import Header_Object
 from footer_object import Footer_Object
 from form_object import Form_Object
-from table_object import Table_Object</pre>
+</pre>
 
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
-
 
 ***
 
 ### **How to write your first test**
 
-
 <pre lang ='python'>
-"""
-This is an example automated test to help you learn Qxf2's framework
-Our automated test will do the following:
-    #Open Qxf2 selenium-tutorial-main page.
-    #Fill the example form.
-    #Click on Click me! button and check if its working fine.
-"""
 
 #The import statements import: standard Python modules,conf,credential files
 from page_objects.PageFactory import PageFactory
@@ -195,4 +192,17 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         #2. Setup and register a driver
         start_time = int(time.time())	#Set start_time with current time
         test_obj.register_driver(remote_flag,os_name,os_version,browser,browser_version)
+
+        #3 Get the test details from the conf file
+        name = conf.name
+        email = conf.email
+        phone = conf.phone_no
+        gender = conf.gender
+ 
+        #4. Set name in form
+        result_flag = test_obj.set_name(name) 
+        test_obj.log_result(result_flag,
+                            positive="Name was successfully set to: %s\n"%name,
+                            negative="Failed to set name: %s \nOn url: %s\n"%(name,test_obj.get_current_url()))
+        test_obj.write('Script duration: %d seconds\n'%(int(time.time()-start_time))) 
 </pre>
