@@ -1,5 +1,7 @@
 
 * **Introduction**
+    1. About this guide
+    2. Overview
 * **Installation**
 * **Repository details**
 * **Example**
@@ -24,9 +26,12 @@
 ***
 **Introduction**
 
+## About this document
+This document provides step by step guide on components of our framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
+
+## Overview
 A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page object model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
 
-This document provides step by step guide on components of our framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ***
 **Installation**
@@ -60,14 +65,11 @@ If your setup goes well, you should be able to run a simple test with this comma
 ***
 
 **Repository details - Directory structure of our current Templates**
-
-./
-
-a) conf: For all configurations and credential files
-
-b) log: Log files for all tests
-
-c) page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
+<pre lang='python'>
+Project Root
+   |_ conf: For all configurations and credential files
+   |_ log: Log files for all tests
+   |_ page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
 
 d) endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
 
@@ -145,5 +147,35 @@ The sample webpage for this guide is a simple webpage having most common HTML el
 * Get text in a cell of a table
 
  You can find the corresponding code on our GitHub repository.
-
+***
 **Quick Start Example**
+
+<pre lang ='python'>
+"""
+This is an example automated test to help you learn Qxf2's framework
+Our automated test will do the following:
+    #Open Qxf2 selenium-tutorial-main page.
+    #Fill the example form.
+    #Click on Click me! button and check if its working fine.
+"""
+
+#The import statements import: standard Python modules,conf,credential files
+from page_objects.PageFactory import PageFactory
+from utils.Option_Parser import Option_Parser
+import conf.example_form_conf as conf
+import conf.testrail_caseid_conf as testrail_file
+
+def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,test_run_id):
+    "Run the test"
+    try:
+	#Initalize flags for tests summary
+        expected_pass = 0
+        actual_pass = -1
+
+        #1. Create a test object and fill the example form.
+        test_obj = PageFactory.get_page_object("Main Page",base_url=base_url)
+
+        #2. Setup and register a driver
+        start_time = int(time.time())	#Set start_time with current time
+        test_obj.register_driver(remote_flag,os_name,os_version,browser,browser_version)
+</pre>
