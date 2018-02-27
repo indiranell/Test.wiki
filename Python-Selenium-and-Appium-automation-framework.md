@@ -1,14 +1,13 @@
 * [**Introduction**](#introduction)
-    1. [**About this document**](#About)
-    1. [About this document](#about this document)
-    2. Overview
-* **Installation**
-* **Repository details**
-* **Quick Start Guide**
-    1. Sample application
-    2. Usage Example
-       How to define the page objects
-       How to write your first test
+    1. [**About this document**](#about-this-document)
+    2. [**Overview**](#overview)
+* [**Installation**](#installation)
+* [**Directory Structure of our current templates**](#directory-structure-of-our-current-templates)
+* [**Quick Start Guide**](#quick-start-guide)
+    1. [**Sample Application**](#sample-application)
+    2. [**Usage Example**](#usage-example)
+       * [**How to define the page objects**](#how-to-define-the-page-objects)
+       * [**How to write your first test**](#how-to-write-your-first-test)
 * **Usage**
     1. How to write xpaths
     2. How to run tests using pytest
@@ -29,7 +28,7 @@
 ***
  # Introduction
 
-## About
+## About this document
 This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ## Overview
@@ -67,7 +66,7 @@ If your setup goes well, you should be able to run a simple test with this comma
 
 ***
 
-# **Repository details - Directory structure of our current Templates**
+# **Directory structure of our current Templates**
 <pre lang='python'>
 Project Root
    
@@ -113,12 +112,14 @@ gender = conf.gender</pre>
 b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our need. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
 c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. 
-**tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
+
+d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
 
 ***
-# Quick Start Guide
 
-# **Sample Application**
+# **Quick Start Guide**
+
+##  **Sample Application**
 The sample application for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. The web page allows a user to do things:
 
 * Navigate to a specific URL
@@ -129,6 +130,10 @@ The sample application for this guide is a simple webpage having most common HTM
 * Hover and click
 * Get the text from a table row 
 * Get text in a cell of a table
+
+## **Usage Example**
+
+### **How to define the page objects**
 
 You can find the corresponding code on our GitHub repository. For Example, The two web pages are:
 <ul>
@@ -159,6 +164,7 @@ from table_object import Table_Object</pre>
 
 ***
 
+### **How to write your first test**
 
 
 <pre lang ='python'>
