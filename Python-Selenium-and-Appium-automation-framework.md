@@ -132,5 +132,18 @@ from table_object import Table_Object</pre>
 **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
 
 ***
-**Example**
+**Sample webpage**
+The sample webpage for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. Selenium lets you control the browser through a script. The webpage allows a user to do below things:
 
+* Navigate to a specific URL
+* Fill text fields 
+* Set a dropdown
+* Enable/disable a checkbox
+* Click a button
+* Hover and click
+* Get the text from a table row 
+* Get text in a cell of a table
+
+ You can find the corresponding code on our GitHub repository.
+
+**Quick Start Example**
