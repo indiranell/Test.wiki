@@ -1,12 +1,11 @@
-
-
- # [Intro](#Introduction)
-    1. About this guide
+* [**Introduction**](#introduction)
+    1. [**About this document**](#About)
+    1. [About this document](#about this document)
     2. Overview
 * **Installation**
 * **Repository details**
 * **Quick Start Guide**
-    1. sample application
+    1. Sample application
     2. Usage Example
        How to define the page objects
        How to write your first test
@@ -30,7 +29,7 @@
 ***
  # Introduction
 
-## About this document
+## About
 This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ## Overview
@@ -113,7 +112,25 @@ gender = conf.gender</pre>
 
 b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our need. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
-c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. For Example, In our Repository, we have two web pages namely:
+c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. 
+**tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
+
+***
+# Quick Start Guide
+
+# **Sample Application**
+The sample application for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. The web page allows a user to do things:
+
+* Navigate to a specific URL
+* Fill text fields 
+* Set a dropdown
+* Enable/disable a checkbox
+* Click a button
+* Hover and click
+* Get the text from a table row 
+* Get text in a cell of a table
+
+You can find the corresponding code on our GitHub repository. For Example, The two web pages are:
 <ul>
  	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
  	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
@@ -139,26 +156,10 @@ from table_object import Table_Object</pre>
 
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
 
-**tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
-
-***
-# **Sample webpage**
-The sample webpage for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. Selenium lets you control the browser through a script. The webpage allows a user to do below things:
-
-* Navigate to a specific URL
-* Fill text fields 
-* Set a dropdown
-* Enable/disable a checkbox
-* Click a button
-* Hover and click
-* Get the text from a table row 
-* Get text in a cell of a table
-
- You can find the corresponding code on our GitHub repository.
 
 ***
 
-# **Quick Start Example**
+
 
 <pre lang ='python'>
 """
