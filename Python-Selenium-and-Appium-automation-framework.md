@@ -204,5 +204,13 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,
                             negative="Failed to set name: %s \nOn url: %s\n"%(name,test_obj.get_current_url()))
-        test_obj.write('Script duration: %d seconds\n'%(int(time.time()-start_time))) 
+    except Exception,e:
+        print "Exception when trying to run test:%s"%__file__
+        print "Python says:%s"%str(e)
+    assert expected_pass == actual_pass
 </pre>
+
+## **How to write xpaths**
+
+For understanding xpath structure and writing xpath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
+
