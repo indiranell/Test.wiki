@@ -1,6 +1,6 @@
-[[Target page#Target section|display text]]
+[[Wikipedia:Tutorial/Wikipedia_links#Categories|Categories]]
 
- # [[Intro|https://github.com/indiranell/Test/wiki/Python-Selenium-and-Appium-automation-framework/Introduction]]
+ # [[Intro#https://github.com/indiranell/Test/wiki/Python-Selenium-and-Appium-automation-framework/Introduction|https://github.com/indiranell/Test/wiki/Python-Selenium-and-Appium-automation-framework/Introduction]]
     1. About this guide
     2. Overview
 * **Installation**
