@@ -12,8 +12,8 @@
 * [**Execution**](#execution)    
     1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
 * [**Integration with CI**](#integration-with-ci)
-    1. Jenkins
-    2. Circle CI      
+    1. [**Jenkins**](#jenkins)
+    2. [**CircleCI**](#circleci)  
 * **Integration with Testrail**
 * **Integration with Cloud**
     1. Browserstack
@@ -240,10 +240,10 @@ d)python tests/test_api_example.py (make sure to run sample cars-api available a
 # **Integration with CI**
 
 To setup Continuous Integration using Jenkins and CircleCI, refer to our blog posts
-For Jenkins  
+## **Jenkins**
 * [Get started with Jenkins](https://qxf2.com/blog/get-started-with-jenkins/)
 * [Python unit test integration with Jenkins](https://qxf2.com/blog/jenkins-python/)
 * [Bitbucket integration with Jenkins](https://qxf2.com/blog/blog-post-on-how-to-connect-bitbucket-with-jenkins/)
-For CircleCI
+## **CircleCI**
 * [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
 * [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
