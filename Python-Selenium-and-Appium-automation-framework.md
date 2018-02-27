@@ -11,7 +11,7 @@
        * [**How to write xpaths**](#how-to-write-xpaths)
 * [**Execution**](#execution)    
     1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
-* **Integration with CI**
+* [**Integration with CI**](#integration-with-ci)
     1. Jenkins
     2. Circle CI      
 * **Integration with Testrail**
@@ -236,3 +236,7 @@ c)python tests/test_example_form.py -B Chrome (to run against chrome)
 
 d)python tests/test_api_example.py (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
 </pre>
+
+# **Integration with CI**
+
+To setup Continuous Integration using Jenkins and Bitbucket. As soon as a commit happens on Bitbucket, it should trigger a Jenkins Job. To do this, we are going to create webhook on Bitbucket and supply it to a Jenkins job. This webhook will notify Jenkins about all new commits, information about the branch, commits that are made, etc.
