@@ -1,6 +1,6 @@
 
 
- # [Intro](#Indroduction)
+ # [Intro](#Introduction)
     1. About this guide
     2. Overview
 * **Installation**
@@ -28,7 +28,7 @@
 
 
 ***
-# Introduction
+ # Introduction
 
 ## About this document
 This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
